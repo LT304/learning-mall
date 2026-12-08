@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20392d">
+  <title>商品管理 · 桌上商店</title>
+  <link rel="stylesheet" href="/store.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body class="admin">
+  <aside class="admin-sidebar" aria-label="后台导航">
+    <a class="admin-brand" href="/admin">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span>桌上商店<small>管理后台</small></span>
+    </a>
+    <a class="admin-active" href="/admin" aria-current="page"><span class="icon bag-icon"></span>商品管理</a>
+    <a class="back-store" href="/">返回商城 <span class="icon arrow-icon"></span></a>
+  </aside>
+
+  <div class="admin-content">
+    <header class="admin-top">
+      <span>桌上商店 <span class="breadcrumb-divider" aria-hidden="true">/</span> 商品管理</span>
+      <div id="session" class="admin-session" hidden>
+        <span class="icon user-icon" aria-hidden="true"></span>
+        <span id="account-name"></span>
+        <button id="sign-out" class="text-button" type="button">退出登录</button>
+      </div>
+    </header>
+    <main class="admin-main">
+      <div id="gate" class="admin-gate" aria-busy="true">
+        <h1 id="gate-title">商品管理</h1>
+        <p id="gate-note" class="panel-helper" role="status">正在检查登录状态…</p>
+        <form id="login-form" class="auth-form" hidden>
+          <label class="form-label">用户名<input name="username" autocomplete="username" maxlength="50" required></label>
+          <label class="form-label">密码<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+          <p id="login-error" class="inline-status error" role="alert"></p>
+          <button id="sign-in" class="button" type="submit">登录</button>
+        </form>
+        <button id="retry" class="button secondary" type="button" hidden>重试</button>
+      </div>
+
+      <section id="dashboard" aria-labelledby="page-title" hidden>
+        <div class="admin-title">
+          <div><h1 id="page-title">商品管理</h1><p>管理商品、单价、库存和照片。</p></div>
+          <button id="add-product" class="button" type="button"><span class="icon plus-icon" aria-hidden="true"></span>新增商品</button>
+        </div>
+
+        <dl class="admin-metrics">
+          <div><dt>商品总数</dt><dd id="product-count">—</dd></div>
+          <div><dt>库存总件数</dt><dd id="stock-count">—</dd></div>
+          <div><dt>缺货商品</dt><dd id="sold-count">—</dd></div>
+        </dl>
+
+        <section class="admin-catalog" aria-labelledby="catalog-title">
+          <div class="admin-toolbar">
+            <div><h2 id="catalog-title">商品列表</h2><p id="result-count" aria-live="polite"></p></div>
+            <div class="toolbar-controls">
+              <label class="admin-search">
+                <span class="icon search-icon" aria-hidden="true"></span>
+                <input id="product-search" type="search" placeholder="搜索名称或商品编号" aria-label="搜索名称或商品编号">
+              </label>
+              <button id="refresh-products" class="button secondary" type="button">刷新</button>
+            </div>
+          </div>
+          <div class="admin-table-scroll" tabindex="0" role="region" aria-label="商品表格">
+            <table class="admin-table">
+              <thead><tr><th scope="col">商品</th><th scope="col">单价</th><th scope="col">当前库存</th><th scope="col">操作</th></tr></thead>
+              <tbody id="product-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="editor" class="panel" aria-labelledby="editor-title">
+    <div class="panel-header">
+      <h2 id="editor-title"></h2>
+      <button id="close-editor" class="icon-button panel-close" type="button" aria-label="关闭"><span class="icon close-icon" aria-hidden="true"></span></button>
+    </div>
+    <form id="product-form" class="panel-body auth-form">
+      <label id="name-label" class="form-label">商品名称<input name="name" maxlength="100" required></label>
+      <p id="editing-name" class="panel-helper" hidden></p>
+      <label id="stock-label" class="form-label">库存件数<input name="stock" type="number" min="0" max="2147483647" step="1" required></label>
+      <label id="price-label" class="form-label" hidden>单价（元）<input name="price" type="number" min="0" max="99999999.99" step="0.01" inputmode="decimal" required disabled></label>
+      <p id="delete-note" class="panel-helper" hidden>删除后无法恢复，买家将看不到这件商品。购物车或订单里仍有这件商品时，系统会阻止删除。</p>
+      <div id="image-fields" hidden>
+        <img id="current-image" class="admin-current-image" alt="当前商品照片" hidden>
+        <label class="form-label">商品照片<input name="image" type="file" accept="image/jpeg,image/png" required disabled></label>
+        <p class="panel-helper">JPG 或 PNG，最大 5 MB，宽高各不超过 2500 像素。</p>
+      </div>
+      <p id="save-error" class="inline-status error" role="alert"></p>
+      <div class="panel-actions">
+        <button id="cancel-editor" class="button secondary" type="button">取消</button>
+        <button id="save-product" class="button" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <p id="admin-notice" class="toast" role="status" hidden></p>
+</body>
+</html>

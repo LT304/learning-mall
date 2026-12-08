@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>桌上商店 · Learning Mall</title>
+  <link rel="stylesheet" href="/store.css">
+  <script src="/store.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap header-row">
+      <a class="brand" href="/" aria-label="桌上商店首页">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>桌上商店<small>DESK GOODS</small></span>
+      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a href="#catalog" class="nav-current">逛商店</a>
+        <button type="button" id="orders-button">我的订单</button>
+      </nav>
+      <form class="search" id="search-form" role="search">
+        <button type="submit" class="icon-button" aria-label="搜索"><span class="icon search-icon"></span></button>
+        <input type="search" id="search-input" aria-label="商品名称" placeholder="搜索键盘、鼠标…" maxlength="100">
+      </form>
+      <div class="header-actions">
+        <button class="account-button" type="button" id="account-button">
+          <span class="icon user-icon"></span><span id="account-label">登录</span>
+        </button>
+        <button class="cart-button" type="button" id="cart-button" aria-label="购物车">
+          <span class="icon bag-icon"></span><span id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">把桌面，<br>布置成喜欢的样子。</h1>
+        <p class="hero-description">浏览键盘、鼠标和其他桌面配件。</p>
+        <a class="hero-link" href="#catalog">浏览商品 <span class="icon arrow-icon"></span></a>
+      </div>
+      <img class="hero-photo" src="/images/workspace.jpg" alt="自然光下摆放着电脑、鼠标和绿植的木质书桌" fetchpriority="high">
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="catalog-title">桌面好物</h2>
+          <p id="catalog-caption" aria-live="polite">正在加载商品…</p>
+        </div>
+        <button type="button" class="text-button" id="clear-search" hidden>清除搜索 <span class="icon close-icon"></span></button>
+      </div>
+      <div class="catalog-toolbar">
+        <div class="filter-bar" role="group" aria-label="按类别筛选">
+          <button type="button" class="filter" data-category="all" aria-pressed="true">全部商品</button>
+          <button type="button" class="filter" data-category="keyboard" aria-pressed="false">键盘</button>
+          <button type="button" class="filter" data-category="mouse" aria-pressed="false">鼠标</button>
+        </div>
+        <label class="sort">
+          <span class="visually-hidden">商品排序</span>
+          <select id="catalog-sort">
+            <option value="default">默认排序</option>
+            <option value="price">价格从低到高</option>
+            <option value="stock">库存从多到少</option>
+          </select>
+          <span class="icon chevron-icon"></span>
+        </label>
+      </div>
+      <div class="product-grid" id="product-grid" aria-busy="true"></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>桌上商店 <span class="footer-divider"></span> Learning Mall</span>
+    <a href="/admin">商品管理 <span class="icon arrow-icon"></span></a>
+  </footer>
+
+  <dialog id="panel" class="panel" aria-labelledby="panel-title">
+    <div class="panel-header">
+      <h2 id="panel-title"></h2>
+      <button type="button" class="icon-button panel-close" id="panel-close" aria-label="关闭"><span class="icon close-icon"></span></button>
+    </div>
+    <div class="panel-body" id="panel-body"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

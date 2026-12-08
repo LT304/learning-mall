@@ -1,0 +1,27 @@
+Redis 第一课：存商品名，设置过期时间
+
+示例命令
+SET learning:redis:demo:message hello EX 30
+GET learning:redis:demo:message
+TTL learning:redis:demo:message
+
+SET 存入键和值。EX 30 表示这个键在 30 秒后过期。
+GET 后面跟键名，返回对应的值。
+TTL 后面跟键名，返回剩余秒数。-2 表示键不存在，-1 表示键没有设置过期时间。
+
+本次练习
+键名 learning:redis:product:detail:1
+商品名 keyboard
+有效期 30 秒
+
+TODO 1  写一条命令，存入商品名并设定有效期。
+SET learning:redis:product:detail:1 keyboard EX 30
+
+TODO 2  写一条命令，通过同一个键查到商品名。
+GET learning:redis:product:detail:1
+
+TODO 3  写一条命令，查看这个键还剩多少秒。
+TTL learning:redis:product:detail:1
+
+先在这里手敲三条命令，保存后我来运行验证。
+想一想，过了 30 秒以后，再执行 TODO 2 和 TODO 3 会看到什么？

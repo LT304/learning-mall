@@ -1,0 +1,22 @@
+Redis 锁练习：两个客户端竞争同一个商品的缓存回填权
+
+两个客户端要用同一个键 learning:redis:lock:product:1。
+客户端 A 的标记是 client-a，客户端 B 的标记是 client-b。
+每次抢到锁后，锁键保留 15 秒。
+
+SET 的格式为 SET 键 值 [选项]。
+NX 表示只有键不存在时才写入。
+EX 后面的数字是过期秒数。把 NX 和 EX 写进同一条 SET 命令。
+
+TODO 1  用 SET 写出 A 的抢锁命令，值用 client-a。
+SET learning:redis:lock:product:1 client-a NX EX 15
+
+TODO 2  用 SET 写出 B 的抢锁命令，值用 client-b。
+
+SET learning:redis:lock:product:1 client-b NX EX 15
+TODO 3  用 GET 查锁键，看看目前是谁持有锁。
+GET learning:redis:lock:product:1
+
+保存后我来依次执行。先运行 A，再立即运行 B 和 GET。
+等 A 的锁过期后，重新运行 B 和 GET。
+想一想，B 第一次和第二次拿到的结果有什么不同？
